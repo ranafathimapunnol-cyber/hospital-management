@@ -1,0 +1,103 @@
+{% extends 'base.html' %} {% block content %}
+<div class="min-h-screen {% if type == 'doctor' %}bg-blue-50{% else %}bg-green-50{% endif %} py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-10">
+            <h1 class="text-4xl font-bold text-gray-900">{{ title }}</h1>
+            <p class="mt-3 text-lg text-gray-600">View and manage all {{ type }}s in the system</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for item in items %}
+            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow">
+                <!-- Colored header bar -->
+                <div class="h-3 {% if type == 'doctor' %}bg-blue-500{% else %}bg-green-500{% endif %}"></div>
+
+                <div class="p-8">
+                    <!-- Name -->
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">{{ item.name }}</h3>
+
+                    <!-- Info section -->
+                    <div class="space-y-3 text-base">
+                        {% if type == "doctor" %}
+                        <div class="flex items-center">
+                            <span class="text-gray-500 w-28">Specialization:</span>
+                            <span class="text-gray-900 font-medium">{{ item.specialization }}</span>
+                        </div>
+                        {% else %}
+                        <div class="flex items-center">
+                            <span class="text-gray-500 w-28">Age:</span>
+                            <span class="text-gray-900 font-medium">{{ item.age }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-gray-500 w-28">Disease:</span>
+                            <span class="text-gray-900 font-medium">{{ item.disease }}</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-gray-500 w-28">Doctor:</span>
+                            {% if item.doctor %}
+                            <span class="text-gray-900 font-medium">{{ item.doctor.name }}</span>
+                            {% else %}
+                            <span class="text-gray-400">Not assigned</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- ID -->
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <p class="text-sm text-gray-400">ID: {{ item.id }}</p>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="mt-6 flex space-x-4">
+                        {% if type == "doctor" %}
+                        <a
+                            href="{% url 'edit_doctor' item.id %}"
+                            class="flex-1 text-center px-4 py-3 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                            Edit
+                        </a>
+                        <a
+                            href="{% url 'delete_doctor' item.id %}"
+                            onclick="return confirm('Are you sure you want to delete this doctor?');"
+                            class="flex-1 text-center px-4 py-3 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition">
+                            Delete
+                        </a>
+                        {% else %}
+                        <a
+                            href="{% url 'edit_patient' item.id %}"
+                            class="flex-1 text-center px-4 py-3 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                            Edit
+                        </a>
+                        <a
+                            href="{% url 'delete_patient' item.id %}"
+                            onclick="return confirm('Are you sure you want to delete this patient?');"
+                            class="flex-1 text-center px-4 py-3 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition">
+                            Delete
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-gray-200">
+                <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <p class="mt-4 text-xl text-gray-500">No {{ type }}s found</p>
+                <a
+                    href="{% if type == 'doctor' %}{% url 'add_doctor' %}{% else %}{% url 'add_patient' %}{% endif %}"
+                    class="inline-block mt-6 px-8 py-4 text-base font-medium text-white {% if type == 'doctor' %}bg-blue-500 hover:bg-blue-600{% else %}bg-green-500 hover:bg-green-600{% endif %} rounded-xl transition shadow-md hover:shadow-lg">
+                    + Add New {{ type|title }}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

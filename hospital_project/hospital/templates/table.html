@@ -1,0 +1,29 @@
+<!-- table.html -->
+<div class="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gradient-to-r from-[#141e30] to-[#243b55]">
+                <tr>
+                    <th class="px-6 py-4 text-left text-white font-semibold">ID</th>
+                    <th class="px-6 py-4 text-left text-white font-semibold">Name</th>
+                    <th class="px-6 py-4 text-left text-white font-semibold">Specialization</th>
+                    <th class="px-6 py-4 text-left text-white font-semibold">Contact</th>
+                    <th class="px-6 py-4 text-left text-white font-semibold">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for doctor in doctors %}
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="px-6 py-4 text-gray-600">{{ doctor.id }}</td>
+                    <td class="px-6 py-4 font-medium text-gray-800">{{ doctor.name }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ doctor.specialization }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ doctor.contact }}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm"> Available </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
